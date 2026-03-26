@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://assets/Pipoya RPG Tileset 32x32/[Base]BaseChip_pipo.png" type="Texture" id=1]
+[ext_resource path="res://scripts/Tree.gd" type="Script" id=2]
+
+[sub_resource type="CircleShape2D" id=1]
+radius = 20.6155
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource( 2 )
+
+[node name="Sprite" type="Sprite" parent="."]
+position = Vector2( 38.875, 79.5 )
+scale = Vector2( 0.816406, 0.828125 )
+texture = ExtResource( 1 )
+region_enabled = true
+region_rect = Rect2( 0, 32, 64, 64 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( 40, 102 )
+shape = SubResource( 1 )
+
+[node name="PopSound" type="AudioStreamPlayer2D" parent="."]
