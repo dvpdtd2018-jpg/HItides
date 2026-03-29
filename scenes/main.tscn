@@ -1,11 +1,11 @@
-[gd_scene load_steps=20 format=2]
+[gd_scene load_steps=26 format=2]
 
 [ext_resource path="res://scenes/player.tscn" type="PackedScene" id=1]
 [ext_resource path="res://assets/Pipoya RPG Tileset 32x32/[Base]BaseChip_pipo.png" type="Texture" id=2]
 [ext_resource path="res://scenes/ui/hud.tscn" type="PackedScene" id=3]
 [ext_resource path="res://BuildSpot.tscn" type="PackedScene" id=4]
 [ext_resource path="res://Tree.tscn" type="PackedScene" id=5]
-[ext_resource path="res://scripts/ambient_particles.gd" type="Script" id=6]
+[ext_resource path="res://EndingPanel.tscn" type="PackedScene" id=6]
 [ext_resource path="res://Villager.tscn" type="PackedScene" id=7]
 [ext_resource path="res://SafeSpot.tscn" type="PackedScene" id=8]
 [ext_resource path="res://assets/Pipoya RPG Tileset 32x32/[A]_type1/[A]Grass1-Dirt2_pipo.png" type="Texture" id=9]
@@ -13,6 +13,10 @@
 [ext_resource path="res://assets/Pipoya RPG Tileset 32x32/[A]_type1/[A]Dirt1_pipo.png" type="Texture" id=11]
 [ext_resource path="res://assets/Pipoya RPG Tileset 32x32/[A]_type2/[A]Grass4_pipo.png" type="Texture" id=12]
 [ext_resource path="res://assets/Pipoya RPG Tileset 32x32/SampleMap/[A]Grass_pipo.png" type="Texture" id=13]
+[ext_resource path="res://scenes/Book.tscn" type="PackedScene" id=14]
+[ext_resource path="res://scenes/hay.tscn" type="PackedScene" id=15]
+[ext_resource path="res://scenes/Instructionpanel.tscn" type="PackedScene" id=16]
+[ext_resource path="res://scenes/boar.tscn" type="PackedScene" id=17]
 
 [sub_resource type="TileSet" id=1]
 0/name = "[Base]BaseChip_pipo.png 0"
@@ -264,6 +268,34 @@
 12/shape_one_way_margin = 0.0
 12/shapes = [  ]
 12/z_index = 0
+13/name = "[Base]BaseChip_pipo.png 13"
+13/texture = ExtResource( 10 )
+13/tex_offset = Vector2( 0, 0 )
+13/modulate = Color( 1, 1, 1, 1 )
+13/region = Rect2( 160, 192, 32, 32 )
+13/tile_mode = 0
+13/occluder_offset = Vector2( 0, 0 )
+13/navigation_offset = Vector2( 0, 0 )
+13/shape_offset = Vector2( 0, 0 )
+13/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+13/shape_one_way = false
+13/shape_one_way_margin = 0.0
+13/shapes = [  ]
+13/z_index = 0
+14/name = "[Base]BaseChip_pipo.png 14"
+14/texture = ExtResource( 10 )
+14/tex_offset = Vector2( 0, 0 )
+14/modulate = Color( 1, 1, 1, 1 )
+14/region = Rect2( 224, 192, 32, 32 )
+14/tile_mode = 0
+14/occluder_offset = Vector2( 0, 0 )
+14/navigation_offset = Vector2( 0, 0 )
+14/shape_offset = Vector2( 0, 0 )
+14/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+14/shape_one_way = false
+14/shape_one_way_margin = 0.0
+14/shapes = [  ]
+14/z_index = 0
 
 [sub_resource type="RectangleShape2D" id=3]
 extents = Vector2( 32, 113 )
@@ -280,6 +312,12 @@ b = Vector2( 0, 0 )
 a = Vector2( 0, 128 )
 b = Vector2( 0, 0 )
 
+[sub_resource type="RectangleShape2D" id=7]
+extents = Vector2( 859, 166 )
+
+[sub_resource type="RectangleShape2D" id=8]
+extents = Vector2( 197.5, 484.5 )
+
 [node name="Node2D" type="Node2D"]
 
 [node name="Player1" parent="." instance=ExtResource( 1 )]
@@ -290,10 +328,6 @@ collision_layer = 0
 [node name="Camera2D" type="Camera2D" parent="Player1"]
 position = Vector2( -2, 1 )
 current = true
-
-[node name="CPUParticles2D" type="CPUParticles2D" parent="Player1/Camera2D"]
-position = Vector2( -320, -179 )
-script = ExtResource( 6 )
 
 [node name="Tween" type="Tween" parent="Player1"]
 
@@ -333,21 +367,27 @@ position = Vector2( 320, 64 )
 
 [node name="KinematicBody2D" parent="." instance=ExtResource( 7 )]
 position = Vector2( 448, 208 )
+z_index = 100
 
 [node name="KinematicBody2D2" parent="." instance=ExtResource( 7 )]
 position = Vector2( 448, 144 )
+z_index = 100
 
 [node name="KinematicBody2D3" parent="." instance=ExtResource( 7 )]
 position = Vector2( 400, 184 )
+z_index = 100
 
 [node name="KinematicBody2D4" parent="." instance=ExtResource( 7 )]
 position = Vector2( 528, 240 )
+z_index = 100
 
 [node name="KinematicBody2D5" parent="." instance=ExtResource( 7 )]
 position = Vector2( 536, 168 )
+z_index = 100
 
 [node name="Area2D9" parent="." instance=ExtResource( 8 )]
 position = Vector2( 704, -128 )
+z_index = 100
 
 [node name="TileMap3" type="TileMap" parent="."]
 z_index = -5
@@ -363,7 +403,7 @@ tile_set = SubResource( 2 )
 cell_size = Vector2( 32, 32 )
 cell_custom_transform = Transform2D( 32, 0, 0, 32, 0, 0 )
 format = 1
-tile_data = PoolIntArray( -131054, 3, 0, -65518, 3, 0, 18, 3, 0, 65554, 3, 0, 131090, 3, 0, 196613, 10, 0, 196614, 0, 0, 196615, 0, 0, 196616, 10, 0, 196617, 10, 0, 196618, 0, 0, 196619, 0, 0, 196620, 10, 0, 196626, 3, 0, 262149, 10, 0, 262150, 0, 0, 262151, 0, 0, 262152, 10, 0, 262153, 10, 0, 262154, 0, 0, 262155, 0, 0, 262156, 10, 0, 262162, 3, 0, 262166, 12, 0, 262167, 12, 0, 262168, 3, 0, 262169, 12, 0, 262170, 12, 0, 393215, 1, 0, 327680, 1, 0, 327681, 1, 0, 327682, 1, 0, 327683, 1, 0, 327684, 1, 0, 327685, 1, 0, 327686, 1, 0, 327687, 1, 0, 327688, 1, 0, 327689, 1, 0, 327690, 1, 0, 327691, 1, 0, 327692, 1, 0, 327693, 1, 0, 327694, 1, 0, 327695, 1, 0, 327696, 1, 0, 327697, 1, 0, 327698, 2, 0, 327699, 1, 0, 327700, 1, 0, 327701, 1, 0, 327702, 1, 0, 327703, 1, 0, 327704, 2, 0, 393234, 3, 0, 393240, 3, 0, 458770, 3, 0, 458776, 3, 0, 589823, 1, 0, 524288, 1, 0, 524289, 1, 0, 524290, 1, 0, 524291, 1, 0, 524292, 1, 0, 524293, 1, 0, 524294, 1, 0, 524295, 1, 0, 524296, 1, 0, 524297, 1, 0, 524298, 1, 0, 524299, 1, 0, 524300, 1, 0, 524301, 1, 0, 524302, 1, 0, 524303, 1, 0, 524304, 1, 0, 524305, 1, 0, 524306, 2, 0, 524312, 3, 0, 655355, 12, 0, 589825, 10, 0, 589826, 0, 0, 589827, 0, 0, 589828, 10, 0, 589829, 10, 0, 589830, 0, 0, 589831, 0, 0, 589832, 10, 0, 589833, 10, 0, 589834, 0, 0, 589835, 0, 0, 589836, 10, 0, 589838, 7, 0, 589839, 7, 0, 589840, 11, 0, 589842, 3, 0, 589848, 3, 0, 655361, 10, 0, 655362, 0, 0, 655363, 0, 0, 655364, 10, 0, 655365, 10, 0, 655366, 0, 0, 655367, 0, 0, 655368, 10, 0, 655369, 10, 0, 655370, 0, 0, 655371, 0, 0, 655372, 10, 0, 655374, 7, 0, 655375, 7, 0, 655376, 11, 0, 655378, 3, 0, 655384, 3, 0, 720914, 3, 0, 720920, 3, 0, 786432, 4, 0, 786433, 4, 0, 786436, 4, 0, 786437, 4, 0, 786440, 7, 0, 786441, 5, 0, 786444, 7, 0, 786445, 7, 0, 786449, 12, 0, 786450, 3, 0, 786456, 3, 0, 851968, 4, 0, 851969, 4, 0, 851972, 4, 0, 851973, 4, 0, 851976, 5, 0, 851977, 5, 0, 851980, 7, 0, 851981, 7, 0, 851986, 3, 0, 851992, 3, 0, 917521, 12, 0, 917522, 3, 0, 917528, 3, 0, 983058, 3, 0, 983064, 3, 0, 1048576, 1, 0, 1048577, 1, 0, 1048578, 1, 0, 1048579, 1, 0, 1048580, 1, 0, 1048581, 1, 0, 1048582, 1, 0, 1048583, 1, 0, 1048584, 1, 0, 1048585, 1, 0, 1048586, 1, 0, 1048587, 1, 0, 1048588, 1, 0, 1048589, 1, 0, 1048590, 1, 0, 1048591, 1, 0, 1048592, 1, 0, 1048593, 1, 0, 1048594, 2, 0, 1048600, 2, 0 )
+tile_data = PoolIntArray( -458751, 14, 0, -327683, 13, 0, -327682, 13, 0, -393215, 14, 0, -393214, 14, 0, -393213, 14, 0, -393212, 14, 0, -262146, 13, 0, -327679, 14, 0, -327675, 14, 0, -327674, 13, 0, -327673, 13, 0, -327672, 13, 0, -327671, 13, 0, -327670, 13, 0, -327669, 13, 0, -327668, 13, 0, -327662, 3, 0, -196612, 13, 0, -196609, 13, 0, -262144, 13, 0, -262143, 13, 0, -262140, 13, 0, -262139, 13, 0, -262138, 14, 0, -262137, 14, 0, -262135, 14, 0, -262134, 11, 0, -262128, 12, 0, -262126, 3, 0, -131076, 13, 0, -131074, 14, 0, -131073, 14, 0, -196608, 14, 0, -196607, 13, 0, -196606, 13, 0, -196605, 11, 0, -196599, 14, 0, -196595, 13, 0, -196590, 3, 0, -65539, 13, 0, -65538, 13, 0, -131070, 13, 0, -131069, 13, 0, -131068, 13, 0, -131067, 14, 0, -131066, 14, 0, -131065, 14, 0, -131064, 14, 0, -131059, 13, 0, -131058, 13, 0, -131057, 13, 0, -131056, 13, 0, -131054, 3, 0, -65526, 12, 0, -65518, 3, 0, 18, 3, 0, 65554, 3, 0, 131090, 3, 0, 262139, 13, 0, 196613, 10, 0, 196614, 0, 0, 196615, 0, 0, 196616, 10, 0, 196617, 10, 0, 196618, 0, 0, 196619, 0, 0, 196620, 10, 0, 196626, 3, 0, 327675, 13, 0, 262149, 10, 0, 262150, 0, 0, 262151, 0, 0, 262152, 10, 0, 262153, 10, 0, 262154, 0, 0, 262155, 0, 0, 262156, 10, 0, 262162, 3, 0, 262166, 12, 0, 262167, 12, 0, 262168, 3, 0, 262169, 12, 0, 262170, 12, 0, 393211, 13, 0, 393215, 1, 0, 327680, 1, 0, 327681, 1, 0, 327682, 1, 0, 327683, 1, 0, 327684, 1, 0, 327685, 1, 0, 327686, 1, 0, 327687, 1, 0, 327688, 1, 0, 327689, 1, 0, 327690, 1, 0, 327691, 1, 0, 327692, 1, 0, 327693, 1, 0, 327694, 1, 0, 327695, 1, 0, 327696, 1, 0, 327697, 1, 0, 327698, 2, 0, 327699, 1, 0, 327700, 1, 0, 327701, 1, 0, 327702, 1, 0, 327703, 1, 0, 327704, 2, 0, 458747, 13, 0, 458748, 13, 0, 458749, 13, 0, 393217, 13, 0, 393234, 3, 0, 393240, 3, 0, 524283, 13, 0, 458753, 13, 0, 458770, 3, 0, 458776, 3, 0, 589823, 1, 0, 524288, 1, 0, 524289, 1, 0, 524290, 1, 0, 524291, 1, 0, 524292, 1, 0, 524293, 1, 0, 524294, 1, 0, 524295, 1, 0, 524296, 1, 0, 524297, 1, 0, 524298, 1, 0, 524299, 1, 0, 524300, 1, 0, 524301, 1, 0, 524302, 1, 0, 524303, 1, 0, 524304, 1, 0, 524305, 1, 0, 524306, 2, 0, 524312, 3, 0, 655355, 12, 0, 589825, 10, 0, 589826, 0, 0, 589827, 0, 0, 589828, 10, 0, 589829, 10, 0, 589830, 0, 0, 589831, 0, 0, 589832, 10, 0, 589833, 10, 0, 589834, 0, 0, 589835, 0, 0, 589836, 10, 0, 589838, 7, 0, 589839, 7, 0, 589840, 11, 0, 589842, 3, 0, 589848, 3, 0, 655361, 10, 0, 655362, 0, 0, 655363, 0, 0, 655364, 10, 0, 655365, 10, 0, 655366, 0, 0, 655367, 0, 0, 655368, 10, 0, 655369, 10, 0, 655370, 0, 0, 655371, 0, 0, 655372, 10, 0, 655374, 7, 0, 655375, 7, 0, 655376, 11, 0, 655378, 3, 0, 655384, 3, 0, 720899, 13, 0, 720914, 3, 0, 720920, 3, 0, 786432, 14, 0, 786433, 14, 0, 786436, 13, 0, 786437, 13, 0, 786440, 7, 0, 786441, 5, 0, 786442, 14, 0, 786444, 7, 0, 786445, 7, 0, 786446, 14, 0, 786449, 12, 0, 786450, 3, 0, 786456, 3, 0, 851968, 14, 0, 851969, 14, 0, 851972, 13, 0, 851973, 13, 0, 851976, 5, 0, 851977, 5, 0, 851978, 14, 0, 851980, 7, 0, 851981, 7, 0, 851982, 14, 0, 851986, 3, 0, 851988, 14, 0, 851992, 3, 0, 917521, 12, 0, 917522, 3, 0, 917528, 3, 0, 983058, 3, 0, 983064, 3, 0, 1048576, 1, 0, 1048577, 1, 0, 1048578, 1, 0, 1048579, 1, 0, 1048580, 1, 0, 1048581, 1, 0, 1048582, 1, 0, 1048583, 1, 0, 1048584, 1, 0, 1048585, 1, 0, 1048586, 1, 0, 1048587, 1, 0, 1048588, 1, 0, 1048589, 1, 0, 1048590, 10, 0, 1048591, 10, 0, 1048592, 10, 0, 1048593, 1, 0, 1048594, 2, 0, 1048600, 2, 0 )
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 
@@ -394,3 +434,52 @@ shape = SubResource( 5 )
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5"]
 position = Vector2( 704, -224 )
 shape = SubResource( 6 )
+
+[node name="EndingPanel" parent="." instance=ExtResource( 6 )]
+layer = 10
+visible = false
+
+[node name="Area2D" parent="." instance=ExtResource( 14 )]
+position = Vector2( -32, 96 )
+
+[node name="StaticBody2D6" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D6"]
+position = Vector2( 392, 712 )
+shape = SubResource( 7 )
+
+[node name="StaticBody2D7" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D7"]
+position = Vector2( 421, -392 )
+shape = SubResource( 7 )
+
+[node name="StaticBody2D8" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D8"]
+position = Vector2( -405.5, 187.5 )
+shape = SubResource( 8 )
+
+[node name="StaticBody2D9" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D9"]
+position = Vector2( 1224, 192 )
+shape = SubResource( 8 )
+
+[node name="CanvasLayer2" parent="." instance=ExtResource( 16 )]
+layer = 15
+
+[node name="Sprite" parent="." instance=ExtResource( 15 )]
+position = Vector2( 559.364, 45.641 )
+scale = Vector2( 0.666666, 0.780027 )
+offset = Vector2( -12.5455, -3.05176e-05 )
+
+[node name="Sprite2" parent="." instance=ExtResource( 15 )]
+position = Vector2( 516.818, 45.641 )
+scale = Vector2( 0.782608, 0.780027 )
+offset = Vector2( -12.5455, -3.05176e-05 )
+
+[node name="Sprite3" parent="." instance=ExtResource( 17 )]
+position = Vector2( -32, 40 )
+
+[connection signal="body_entered" from="Area2D9" to="Player1" method="_on_Area2D9_body_entered"]

@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene load_steps=6 format=2]
 
 [ext_resource path="res://assets/Pipoya RPG Tileset 32x32/SampleMap/[Base]BaseChip_pipo.png" type="Texture" id=1]
 [ext_resource path="res://assets/HOUSES.png" type="Texture" id=2]
+[ext_resource path="res://scripts/SafeSpot.gd" type="Script" id=3]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 79.75, 63 )
@@ -219,6 +220,8 @@ extents = Vector2( 79.75, 63 )
 14/z_index = 0
 
 [node name="Area2D" type="Area2D"]
+collision_mask = 2
+script = ExtResource( 3 )
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2( 81.25, -33 )
@@ -239,3 +242,5 @@ cell_size = Vector2( 32, 32 )
 cell_custom_transform = Transform2D( 32, 32, 0, 64, 0, 0 )
 format = 1
 tile_data = PoolIntArray( -196608, 12, 0, -196607, 11, 0, -196606, 11, 0, -196605, 11, 0, -196604, 9, 0, -131072, 11, 0, -131071, 11, 0, -131070, 11, 0, -131069, 11, 0, -131068, 11, 0, -65536, 11, 0, -65535, 11, 0, -65534, 11, 0, -65533, 11, 0, -65532, 11, 0, 0, 0, 0, 1, 8, 0, 2, 8, 0, 3, 8, 0, 4, 3, 0, 65536, 1, 0, 65537, 7, 0, 65538, 7, 0, 65539, 7, 0, 65540, 4, 0, 131072, 1, 0, 131073, 7, 0, 131074, 7, 0, 131075, 7, 0, 131076, 4, 0, 196608, 1, 0, 196609, 7, 0, 196610, 7, 0, 196611, 7, 0, 196612, 4, 0, 262144, 1, 0, 262145, 7, 0, 262146, 7, 0, 262147, 7, 0, 262148, 4, 0, 327680, 1, 0, 327681, 7, 0, 327682, 7, 0, 327683, 7, 0, 327684, 4, 0, 393216, 1, 0, 393217, 7, 0, 393218, 7, 0, 393219, 7, 0, 393220, 4, 0, 458752, 2, 0, 458753, 7, 0, 458754, 7, 0, 458755, 7, 0, 458756, 5, 0 )
+
+[connection signal="body_shape_entered" from="." to="." method="_on_Area2D_body_shape_entered"]

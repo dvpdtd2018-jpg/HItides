@@ -1,0 +1,64 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://scripts/EndingPanel.gd" type="Script" id=1]
+
+[node name="EndingPanel" type="CanvasLayer"]
+script = ExtResource( 1 )
+
+[node name="Panel" type="Panel" parent="."]
+anchor_right = 0.012
+anchor_bottom = 0.057
+margin_right = 632.32
+margin_bottom = 331.936
+
+[node name="Title" type="Label" parent="Panel"]
+anchor_right = 16.0
+anchor_bottom = 5.0
+margin_left = 248.0
+margin_top = 16.0
+margin_right = -9848.0
+margin_bottom = -1696.0
+align = 1
+
+[node name="Description" type="Label" parent="Panel"]
+anchor_left = 5.025
+anchor_top = 4.318
+anchor_right = 16.0
+anchor_bottom = 6.4
+margin_left = -3104.0
+margin_top = -1431.94
+margin_right = -9712.0
+margin_bottom = -2092.8
+align = 1
+
+[node name="ChecklistBox" type="VBoxContainer" parent="Panel"]
+anchor_left = 1.8
+anchor_right = 14.2
+anchor_bottom = 7.0
+margin_left = -1000.0
+margin_top = 208.0
+margin_right = -8592.0
+margin_bottom = -2206.0
+
+[node name="Item1" type="Label" parent="Panel/ChecklistBox"]
+margin_right = 344.0
+margin_bottom = 14.0
+
+[node name="Item2" type="Label" parent="Panel/ChecklistBox"]
+margin_top = 18.0
+margin_right = 344.0
+margin_bottom = 32.0
+
+[node name="Item3" type="Label" parent="Panel/ChecklistBox"]
+margin_top = 36.0
+margin_right = 344.0
+margin_bottom = 50.0
+
+[node name="RestartButton" type="Button" parent="Panel"]
+anchor_right = 16.0
+anchor_bottom = 8.8
+margin_left = 272.0
+margin_top = 280.0
+margin_right = -9856.0
+margin_bottom = -2777.6
+text = "RESTART"
